@@ -420,6 +420,13 @@ static void update_ker_tags_rdisk_addr(boot_img_hdr *hdr, struct kernel64_hdr *k
 		hdr->kernel_addr &= ~0x1fffff;
 		hdr->kernel_addr += kptr->text_offset;
 	}
+
+#ifdef SAMSUNG_KERNEL64_TAGS_ADDR
+	if (kptr && IS_SAMSUNG_RELOC_KERNEL64(kptr)) {
+		hdr->tags_addr = SAMSUNG_KERNEL64_TAGS_ADDR;
+		hdr->ramdisk_addr = SAMSUNG_KERNEL64_RAMDISK_ADDR;
+	}
+#endif
 #endif
 }
 
@@ -1212,8 +1219,16 @@ void boot_linux(void *kernel, unsigned *tags,
 	void (*entry)(unsigned, unsigned, unsigned*) = (entry_func_ptr*)(PA((addr_t)kernel));
 	uint32_t tags_phys = PA((addr_t)tags);
 	struct kernel64_hdr *kptr = ((struct kernel64_hdr*)(PA((addr_t)kernel)));
+	uint64_t arg1 = 0, arg2 = 0;
 
 	ramdisk = (void *)PA((addr_t)ramdisk);
+
+#ifdef SAMSUNG_KERNEL64_TAGS_ADDR
+	if (IS_SAMSUNG_RELOC_KERNEL64(kptr)) {
+		arg1 = DDR_START;
+		arg2 = PA((addr_t)kernel) - arg1;
+	}
+#endif
 
 	if (IS_ARM64(kptr))
 		boot_type |= BOOT_ARM64;
@@ -1310,7 +1325,7 @@ tags_done:
 
 	if (IS_ARM64(kptr))
 		/* Jump to a 64bit kernel */
-		scm_elexec_call((paddr_t)kernel, tags_phys);
+		scm_elexec_call((paddr_t)kernel, tags_phys, arg1, arg2);
 	else
 		/* Jump to a 32bit kernel */
 		entry(0, machtype, (unsigned*)tags_phys);
