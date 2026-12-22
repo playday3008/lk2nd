@@ -75,7 +75,7 @@
 #define DT_ENTRY_V1_SIZE        0xC
 #define PLAT_ID_SIZE            0x8
 #define BOARD_ID_SIZE           0x8
-#define PMIC_ID_SIZE           0x8
+#define PMIC_ID_SIZE           0x10
 #define DT_ENTRY_LGE8974_SIZE   16
 
 typedef enum {
