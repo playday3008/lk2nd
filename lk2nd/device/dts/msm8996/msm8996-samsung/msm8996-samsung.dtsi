@@ -80,9 +80,9 @@
 
 		lk2nd,dtb-files = "msm8996-samsung-graceqlte";
 
-		muic-reset {
-			compatible = "samsung,muic-reset";
-			i2c-reg = <0x66>;
+		muic {
+			compatible = "samsung,max77854-muic";
+			i2c-reg = <0x25>;
 			i2c-sda-gpios = <&tlmm 33 I2C_GPIO_FLAGS>;
 			i2c-scl-gpios = <&tlmm 32 I2C_GPIO_FLAGS>;
 		};
@@ -123,9 +123,9 @@
 
 		lk2nd,dtb-files = "msm8996-samsung-heroqlte";
 
-		muic-reset {
-			compatible = "samsung,muic-reset";
-			i2c-reg = <0x66>;
+		muic {
+			compatible = "samsung,max77854-muic";
+			i2c-reg = <0x25>;
 			i2c-sda-gpios = <&tlmm 33 I2C_GPIO_FLAGS>;
 			i2c-scl-gpios = <&tlmm 32 I2C_GPIO_FLAGS>;
 		};
@@ -169,9 +169,9 @@
 
 		lk2nd,dtb-files = "msm8996-samsung-hero2qlte";
 
-		muic-reset {
-			compatible = "samsung,muic-reset";
-			i2c-reg = <0x66>;
+		muic {
+			compatible = "samsung,max77854-muic";
+			i2c-reg = <0x25>;
 			i2c-sda-gpios = <&tlmm 33 I2C_GPIO_FLAGS>;
 			i2c-scl-gpios = <&tlmm 32 I2C_GPIO_FLAGS>;
 		};
